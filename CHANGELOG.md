@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- The README has a short-description paragraph after the one-line description, as a placeholder to replace with a paragraph saying what the project does and what sets it apart.
+- The contributor guide gives the branch naming convention, `<type>/<short-description>`.
+
 ### Changed
 
 - Ruff also checks for imperative docstring summaries (D401), relative imports (TID252) and `os.path` or `open()` calls that `pathlib` can replace (PTH).

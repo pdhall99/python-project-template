@@ -28,6 +28,12 @@ This is a personal template, so this guide is for maintaining it rather than for
 
 ## Changing the template
 
+### Naming branches
+
+Make each change on a branch named `<type>/<short-description>`, such as `fix/docs-toggle`.
+`<type>` is the [Conventional Commits](https://www.conventionalcommits.org/) type of the change's main purpose: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` or `test`.
+`<short-description>` is a short lower-case kebab-case summary.
+
 ### Writing Jinja
 
 The template uses its own Jinja delimiters, so that GitHub Actions expressions and other `{{ }}` and `{% %}` text need no escaping:
