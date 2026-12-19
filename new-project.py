@@ -1,22 +1,23 @@
-"""Create a project from this template, push it to a new GitHub repository and
-configure that repository.
+"""Create a project from this template and set up its GitHub repository.
 
-Usage: hatch run new-project DIRECTORY [--private] [--no-reviewer] [--vcs-ref REF]
+Usage: `hatch run new-project DIRECTORY [--private] [--no-reviewer] [--vcs-ref REF]`
 
+Pushes the project to a new GitHub repository and configures that repository.
 Copies the template from GitHub rather than from this clone, so the project's
-.copier-answers.yml points at GitHub. --vcs-ref copies a branch, tag or commit
-other than the latest release, for example to try an unreleased change.
+`.copier-answers.yml` points at GitHub. `--vcs-ref` copies a branch, tag or
+commit other than the latest release, for example to try an unreleased change.
 
-If DIRECTORY already holds a generated project, the copy is skipped, and any other
-step that's already done is skipped too, so the script can be run again after a
-failure. If DIRECTORY is inside another Git repository's working tree, it gets a
-repository of its own, so the outer one is never committed to or pushed. The
-script refuses to continue if origin, or any URL it pushes to, points somewhere
-else, or if an existing GitHub repository's visibility isn't the one asked for.
+If `DIRECTORY` already holds a generated project, the copy is skipped, and any
+other step that's already done is skipped too, so the script can be run again
+after a failure. If `DIRECTORY` is inside another Git repository's working tree,
+it gets a repository of its own, so the outer one is never committed to or
+pushed. The script refuses to continue if `origin`, or any URL it pushes to,
+points somewhere else, or if an existing GitHub repository's visibility isn't the
+one asked for.
 
 Needs Git, Hatch and the GitHub CLI. On GitHub Free, rulesets and the
-environment reviewer need a public repository: configure.py reports any setting
-GitHub refuses, and this script then exits with status 1.
+environment reviewer need a public repository: `configure.py` reports any
+setting GitHub refuses, and this script then exits with status 1.
 """
 
 import argparse
@@ -40,7 +41,11 @@ class SetupError(Exception):
 
 
 def run(*args: str | Path, cwd: Path | None = None) -> str:
-    """Run a command, returning its output; raise SetupError if it fails."""
+    """Run a command and return its output.
+
+    Raises:
+        SetupError: If the command exits with a non-zero status.
+    """
     result = subprocess.run(
         [str(arg) for arg in args], cwd=cwd, capture_output=True, text=True, check=False
     )
@@ -58,7 +63,7 @@ def succeeds(*args: str | Path, cwd: Path | None = None) -> bool:
 
 
 def github_repo(url: str) -> str | None:
-    """Return the OWNER/REPO a GitHub remote URL points to, or None."""
+    """Return the `OWNER/REPO` a GitHub remote URL points to, or `None`."""
     match = re.fullmatch(
         r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
         r"([^/]+/[^/]+?)(?:\.git)?/?",
@@ -104,7 +109,7 @@ def copy_template(directory: Path, vcs_ref: str | None) -> None:
 
 
 def ensure_git_repo(directory: Path) -> None:
-    """Make the directory its own Git repository, with a first commit on main.
+    """Make the directory its own Git repository, with a first commit on `main`.
 
     Git looks for a repository in parent directories too, so a project inside
     another repository's working tree gets a repository of its own, rather than
@@ -136,9 +141,9 @@ def ensure_git_repo(directory: Path) -> None:
 
 
 def check_origin(directory: Path, repo: str) -> bool:
-    """Return whether there's an origin remote, checking it points to the repo.
+    """Return whether there's an `origin` remote, checking it points to the repo.
 
-    Checks its fetch URL and any separate push URLs, as configured: insteadOf
+    Checks its fetch URL and any separate push URLs, as configured: `insteadOf`
     rewriting, such as from HTTPS to SSH, is the user's own Git configuration.
     Run before anything changes on GitHub, so a wrong origin stops the setup first.
     """

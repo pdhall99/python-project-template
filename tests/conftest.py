@@ -28,8 +28,8 @@ def load_script(path: Path, name: str) -> ModuleType:
 class FakeGitHub:
     """Answer API requests from a table, recording every request.
 
-    A response is a value to return, a GitHubError to raise, or a function of the
-    request body returning either. Requests not in the table get None.
+    A response is a value to return, a `GitHubError` to raise, or a function of
+    the request body returning either. Requests not in the table get `None`.
     """
 
     def __init__(self, responses: dict[tuple[str, str], Any] | None = None) -> None:

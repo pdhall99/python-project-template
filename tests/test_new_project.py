@@ -1,8 +1,8 @@
-"""Tests for new-project.py.
+"""Tests for `new-project.py`.
 
-GitHub, Hatch and configure.py are replaced by fakes that log their arguments. Git
-is real: pushes to the GitHub URL go to a local bare repository instead, through
-Git's insteadOf setting.
+GitHub, Hatch and `configure.py` are replaced by fakes that log their arguments.
+Git is real: pushes to the GitHub URL go to a local bare repository instead,
+through Git's `insteadOf` setting.
 """
 
 import os
@@ -51,7 +51,7 @@ def git(*args: str | Path, cwd: Path) -> str:
 
 @pytest.fixture
 def fakes(tmp_path: Path, git_env: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Put fake gh and hatch on PATH, fake configure.py, and push to a local repository."""
+    """Replace `gh`, `hatch` and `configure.py` with fakes, pushing to a local repo."""
     fakes = tmp_path / "fakes"
     (fakes / "bin").mkdir(parents=True)
     for name, script in {"gh": FAKE_GH, "hatch": FAKE_HATCH}.items():
@@ -229,7 +229,7 @@ def test_passes_on_configure_failures(
         ("/some/local/path", None),
     ],
 )
-def test_github_repo(url: str, repo: str | None) -> None:
+def test_github_repo_parses_remote_urls(url: str, repo: str | None) -> None:
     assert new_project.github_repo(url) == repo
 
 

@@ -197,11 +197,25 @@ quote-style = "double"
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = [ "F401" ]
 
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.ruff.lint]
-select = [ "D", "E", "F", "I", "UP", "W" ]
+select = [
+    "D",
+    # The Google convention turns D401 off; summaries of functions and methods are imperative.
+    "D401",
+    "E",
+    "F",
+    "I",
+    "PTH",
+    "TID252",
+    "UP",
+    "W",
+]
 ignore = [
     "D1",
     # Below as recommended at https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules

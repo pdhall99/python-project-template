@@ -15,7 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from _github import GitHub, GitHubError
+from _github import GitHub, GitHubAPI, GitHubError
 
 RULESETS_DIR = Path(__file__).resolve().parent / "rulesets"
 
@@ -39,7 +39,7 @@ REPOSITORY_SETTINGS = {
 class Configurator:
     """Apply settings one step at a time, recording the steps GitHub refuses."""
 
-    def __init__(self, github: Any, repo: str, *, dry_run: bool) -> None:
+    def __init__(self, github: GitHubAPI, repo: str, *, dry_run: bool) -> None:
         self.github = github
         self.repo = repo
         self.dry_run = dry_run
@@ -133,7 +133,7 @@ def pypi_environment(c: Configurator, *, reviewer: bool) -> None:
     """Create or update the environment, with your approval for uploads if asked.
 
     If GitHub refuses the reviewer, nothing changes: an existing environment keeps
-    its reviewer, and the step is listed as not applied. Only --no-reviewer
+    its reviewer, and the step is listed as not applied. Only `--no-reviewer`
     removes one.
     """
     reviewers = [{"type": "User", "id": c.read("user")["id"]}] if reviewer else []
@@ -177,7 +177,9 @@ def ruleset(c: Configurator, file: Path) -> None:
         c.write("POST", f"repos/{c.repo}/rulesets", body)
 
 
-def configure(github: Any, repo: str, *, reviewer: bool, dry_run: bool) -> list[str]:
+def configure(
+    github: GitHubAPI, repo: str, *, reviewer: bool, dry_run: bool
+) -> list[str]:
     """Apply every setting and return the ones that couldn't be applied."""
     c = Configurator(github, repo, dry_run=dry_run)
     print(f"Configuring {repo}{' (dry run)' if dry_run else ''}")
@@ -212,7 +214,7 @@ def configure(github: Any, repo: str, *, reviewer: bool, dry_run: bool) -> list[
     return c.not_applied
 
 
-def main(argv: list[str] | None = None, github: Any = None) -> int:
+def main(argv: list[str] | None = None, github: GitHubAPI | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="hatch run configure",
         description="Configure the GitHub settings for a generated project.",

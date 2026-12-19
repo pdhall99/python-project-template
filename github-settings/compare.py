@@ -2,7 +2,7 @@
 
 Usage: hatch run compare OWNER/REFERENCE OWNER/REPO [OWNER/REPO ...]
 
-Covers the settings configure.py applies, and a few others. A setting that can't
+Covers the settings `configure.py` applies, and a few others. A setting that can't
 be read, for lack of permission or because the plan doesn't offer it, is shown
 as unknown rather than as off. Exits with status 1 if any repository differs
 from the reference or any setting is unknown. Needs the GitHub CLI,
@@ -18,10 +18,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from _github import GitHub, GitHubError
+from _github import GitHub, GitHubAPI, GitHubError
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Unknown:
     """A setting that couldn't be read, and why."""
 
@@ -59,10 +59,11 @@ RULESET_NOISE = (
 )
 
 
-def read(github: Any, path: str, *, absent_on_404: Any = Unknown) -> Any:
-    """Read from the API, returning Unknown on failure.
+def read(github: GitHubAPI, path: str, *, absent_on_404: Any = Unknown) -> Any:
+    """Read from the API, returning `Unknown` on failure.
 
-    Where GitHub answers 404 to mean "not set", pass the value that means.
+    Where GitHub answers 404 to mean "not set", pass that meaning as
+    `absent_on_404`.
     """
     try:
         return github.api(path)
@@ -72,7 +73,7 @@ def read(github: Any, path: str, *, absent_on_404: Any = Unknown) -> Any:
         return Unknown(str(error))
 
 
-def collect(github: Any, repo: str) -> dict[str, Any]:
+def collect(github: GitHubAPI, repo: str) -> dict[str, Any]:
     """Return the repository's settings, grouped into sections."""
     settings: dict[str, Any] = {}
 
@@ -130,7 +131,7 @@ def collect(github: Any, repo: str) -> dict[str, Any]:
     return settings
 
 
-def rulesets(github: Any, repo: str) -> Any:
+def rulesets(github: GitHubAPI, repo: str) -> Any:
     listing = read(github, f"repos/{repo}/rulesets?includes_parents=false&per_page=100")
     if isinstance(listing, Unknown):
         return listing
@@ -148,7 +149,7 @@ def rulesets(github: Any, repo: str) -> Any:
     return result
 
 
-def environments(github: Any, repo: str) -> Any:
+def environments(github: GitHubAPI, repo: str) -> Any:
     listing = read(
         github, f"repos/{repo}/environments", absent_on_404={"environments": []}
     )
@@ -241,7 +242,7 @@ def encode(value: Any) -> Any:
     raise TypeError(f"can't encode {value!r}")
 
 
-def main(argv: list[str] | None = None, github: Any = None) -> int:
+def main(argv: list[str] | None = None, github: GitHubAPI | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="hatch run compare",
         description="Compare the GitHub settings of repositories with the first one.",
