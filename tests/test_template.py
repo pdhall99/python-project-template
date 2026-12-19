@@ -59,7 +59,7 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def render(template: Path, destination: Path, **answers: str) -> Path:
-    """Render the template into destination, with ANSWERS and any others."""
+    """Render the template into `destination`, with `ANSWERS` and any others."""
     copier.run_copy(
         str(template),
         destination,
@@ -131,7 +131,7 @@ def test_rejects_invalid_answers(
 
 @pytest.mark.parametrize("docs", ["true", "false"])
 @pytest.mark.parametrize("python_support", ["spec0", "eol"])
-def test_rendered_configuration(
+def test_rendered_configuration_follows_the_options(
     template: Path, tmp_path: Path, python_support: str, docs: str
 ) -> None:
     root = render(
@@ -197,7 +197,7 @@ def test_rendered_configuration(
 
 
 def files(root: Path) -> dict[str, str]:
-    """Return the text of every file under root, outside .git, by relative path."""
+    """Return the text of every file under `root`, outside `.git`, by relative path."""
     return {
         path.relative_to(root).as_posix(): path.read_text()
         for path in sorted(root.rglob("*"))

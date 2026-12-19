@@ -3,7 +3,7 @@
 import json
 import re
 import subprocess
-from typing import Any
+from typing import Any, Protocol
 
 
 class GitHubError(Exception):
@@ -15,14 +15,22 @@ class GitHubError(Exception):
         self.status = status
 
 
+class GitHubAPI(Protocol):
+    """A client for GitHub REST API requests, such as `GitHub` or a test fake."""
+
+    def api(self, path: str, method: str = "GET", body: Any = None) -> Any:
+        """Return the decoded response, or `None` for an empty one."""
+        ...
+
+
 class GitHub:
     """Make GitHub API requests with `gh api`."""
 
     def api(self, path: str, method: str = "GET", body: Any = None) -> Any:
-        """Return the decoded response, or None for an empty one.
+        """Return the decoded response, or `None` for an empty one.
 
-        Raises GitHubError if the request fails. A failed `gh api` call prints the
-        response body to stdout and the status to stderr, so read both.
+        Raises:
+            GitHubError: If the request fails.
         """
         args = ["gh", "api", path, "--method", method]
         stdin = None
@@ -33,6 +41,8 @@ class GitHub:
             args, input=stdin, capture_output=True, text=True, check=False
         )
         if result.returncode != 0:
+            # A failed `gh api` call prints the response body to stdout and the
+            # status to stderr, so read both.
             raise _error(result.stdout, result.stderr)
         if not result.stdout.strip():
             return None

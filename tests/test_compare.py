@@ -1,4 +1,4 @@
-"""Tests for github-settings/compare.py."""
+"""Tests for `github-settings/compare.py`."""
 
 from typing import Any
 
@@ -13,7 +13,7 @@ TAG = "[0-9]*.[0-9]*.[0-9]*"
 
 
 def responses(repo: str, **overrides: Any) -> dict[tuple[str, str], Any]:
-    """Responses for a repository configured as configure.py leaves it."""
+    """Return responses for a repository configured as `configure.py` leaves it."""
     table: dict[tuple[str, str], Any] = {
         ("GET", f"repos/{repo}"): {
             "visibility": "public",

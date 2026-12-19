@@ -1,4 +1,4 @@
-"""Tests for github-settings/configure.py."""
+"""Tests for `github-settings/configure.py`."""
 
 import json
 from pathlib import Path
@@ -17,7 +17,7 @@ RULESETS = f"repos/{REPO}/rulesets?includes_parents=false&per_page=100"
 
 
 def responses(**overrides: Any) -> dict[tuple[str, str], Any]:
-    """Responses for a public repository with no docs site and nothing set up yet."""
+    """Return responses for a new public repository with no docs site."""
     table: dict[tuple[str, str], Any] = {
         ("GET", "user"): {"id": 42},
         ("GET", f"repos/{REPO}/contents/zensical.toml"): GitHubError("Not Found", 404),
@@ -194,7 +194,7 @@ def test_sets_up_pages_for_a_docs_site(pages: Any, method: str) -> None:
     assert (method, f"repos/{REPO}/pages") in github.writes()
 
 
-def test_no_reviewer() -> None:
+def test_no_reviewer_leaves_the_environment_without_reviewers() -> None:
     github = FakeGitHub(responses())
 
     assert configure.main([REPO, "--no-reviewer"], github=github) == 0
