@@ -115,7 +115,7 @@ author_email:
 
 copyright_year:
   type: int
-  default: 2026
+  default: 2027
 
 keywords:
   type: yaml

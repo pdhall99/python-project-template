@@ -86,9 +86,9 @@ docs = [
     "zensical",
 ]
 [% endif -%]
-check-code = [ "ruff==0.17.6" ]  # checked by the ruff-version pre-commit hook
+check-code = [ "ruff==0.17.8" ]  # checked by the ruff-version pre-commit hook
 check-fmt = [ { include-group = "check-code" } ]
-check-types = [ "pyrefly==1.5", { include-group = "test" } ]
+check-types = [ "pyrefly==1.5.3", { include-group = "test" } ]
 
 # --------------------------------------------------------------------------------------
 # [tool.hatch]
