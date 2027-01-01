@@ -151,4 +151,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for notes on maintaining this repository.
 
 ## License
 
-[MIT © PD Hall](LICENSE)
+[MIT](LICENSE) © PD Hall

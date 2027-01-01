@@ -3,7 +3,7 @@
 # environments are standalone ("detached"), so they install tools, not the repository.
 [dependency-groups]
 test = [ "pytest==9.2", { include-group = "scripts" } ]
-check-types = [ "pyrefly==1.5", "types-pyyaml", { include-group = "test" } ]
+check-types = [ "pyrefly==1.5.3", "types-pyyaml", { include-group = "test" } ]
 scripts = [ "copier==9.19.1", "pyyaml==6.0.4" ]
 
 [tool.hatch]
